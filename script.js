@@ -3826,17 +3826,12 @@
 let bar = document.querySelector('.bar');
 let slider = document.querySelector('.slider');
 
-slider.ondragstart = function () {
-  return false;
-};
-
-slider.onmousedown = function (event) {
+slider.onpointerdown = function (event) {
   let shiftX = event.clientX - slider.getBoundingClientRect().left;
 
-  document.addEventListener('mousemove', onMouseMove);
-  document.addEventListener('mouseup', onMouseUp);
+  slider.setPointerCapture(event.pointerId);
 
-  function onMouseMove(event) {
+  slider.onpointermove = function (event) {
     let newLeft = event.clientX - shiftX - bar.getBoundingClientRect().left;
 
     if (newLeft < 0) {
@@ -3850,10 +3845,10 @@ slider.onmousedown = function (event) {
     }
 
     slider.style.left = newLeft + 'px';
-  }
+  };
 
-  function onMouseUp() {
-    document.removeEventListener('mouseup', onMouseUp);
-    document.removeEventListener('mousemove', onMouseMove);
-  }
+  slider.onpointerup = function () {
+    slider.onpointermove = null;
+    slider.onpointerup = null;
+  };
 };
