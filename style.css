@@ -49,4 +49,5 @@ input {
   transform: translateY(-50%);
   left: 0;
   cursor: pointer;
+  touch-action: none;
 }
