@@ -3826,6 +3826,10 @@
 let bar = document.querySelector('.bar');
 let slider = document.querySelector('.slider');
 
+slider.ondragstart = function () {
+  return false;
+};
+
 slider.onpointerdown = function (event) {
   let shiftX = event.clientX - slider.getBoundingClientRect().left;
 
